@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verified</title>
+  <meta name="description" content="Simple confirmation page with a green check inside a circle." />
+  <style>
+    :root { --bg: #ffffff; --fg: #16a34a; --text: #0a0a0a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b0b0b; --fg: #22c55e; --text: #e5e5e5; }
+    }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .wrap {
+      display: grid;
+      place-items: center;
+      gap: 1rem;
+      text-align: center;
+      padding: 2rem;
+    }
+    .check {
+      width: clamp(120px, 25vmin, 220px);
+      aspect-ratio: 1 / 1;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9999px;
+      border: 6px solid var(--fg);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12), inset 0 0 0 9999px rgba(34,197,94,0.06);
+      animation: pop 400ms ease-out both;
+    }
+    .check svg { width: 60%; height: 60%; color: var(--fg); }
+    @keyframes pop {
+      0% { transform: scale(.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main" aria-labelledby="h1">
+    <h1 id="h1" class="sr-only">Verified</h1>
+    <div class="check" role="img" aria-label="Verified">
+      <!-- Green check inside a circle (SVG) -->
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
